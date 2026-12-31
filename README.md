@@ -1,16 +1,15 @@
 # תרגול נגינה ותיאוריה - לתלמידים של אורי
 
-Standalone Hebrew practice tools, independent of GuitarAcademy and GuitarAcademy-Lab. Serve with HTTPS for tuner access. No accounts, external requests, tracking or audio recording. Microphone processing stays on the device.
+Standalone Hebrew practice tools, independent of GuitarAcademy and GuitarAcademy-Lab. Serve over HTTPS for tuner access. No accounts, external requests, tracking or audio recording. Microphone processing stays on the device.
 
-## Version 1.2
-- Guitar and 4-string bass fretboard, 0–24 frets, scroll and fret-jump controls, contextual scale spelling (including E♯, B♯ and double accidentals).
-- 261 suggested open chord voicings across 26 chord types, without barre. The library includes curated common fingerings and algorithmically screened additional fingerings. The standard C7 shape omits its perfect fifth and is marked. Additional shapes have not been physically trialled. Capo 0–12 shows the relative shape, sounding chord, and physical fret numbers.
-- Metronome with 1–16 beats, three accent levels, subdivisions and tap tempo.
-- Interval recognition with editable selection, check-answer, autoplay next question, and optional fixed reference pitch class (first or lower simultaneous note).
-- Tuner with lower adaptive level threshold, pitch smoothing, input meter, retained last reliable pitch and audible string buttons. Real device validation remains necessary; this is monophonic pitch detection, not polyphonic isolation.
-- Chromatic circle and keyboard with context-dependent spelling, manual pitch-set chord recognition (including equivalent chord names), complementary intervals. A pitch-class set does not specify a particular inversion.
-- Five original procedural timbres; improved piano physical approximation, not a recording. Color and piano-style monochrome are independent of timbre.
+## Version 1.3
+- Guitar and 4-string bass fretboard with integrated open-string column, sticky fret 0, 0–24 frets, contextual note spelling for scales, triads, sevenths, extensions, and string-name quiz prompts.
+- 101 curated no-barre guitar voicings (open and selected closed shapes); validated pitch classes and separate fingers. Shapes have not all been physically trialled. Omitted perfect fifths are marked. Capo 0–12 shows shape, sounding chord, and capo as relative fret zero; optional physical numbering.
+- Metronome 1–16 beats, three accent levels indicated by animated fill height, subdivisions, tap tempo.
+- Interval recognition with ordered ascending/descending/simultaneous playback of the same two pitches, editable answer, autoplay next question, configurable timbre and fixed reference pitch class.
+- Chromatic tuner by default, optional string mode and confirmation tone after stable tuning, directional guidance. Real-device microphone validation remains necessary.
+- Chromatic circle and keyboard: free chord exploration, contextual spelling, chord/interval recognition, and chord construction practice with selected chord qualities, feedback, and score.
+- Five original procedural timbres: plucked-string / hammer-struck modal synthesis with body resonances, decay and string coupling approximation. No external recordings or samples.
+- Local settings, responsive layout, note gradients, subtle motion respecting reduced-motion preferences.
 
-Settings are kept in localStorage. Noto Sans Hebrew is used under the included SIL Open Font License.
-
-Deployment note: Version 1.2 is the current source release. GitHub Pages may temporarily serve an earlier version while deployment is pending.
+Noto Sans Hebrew is used under the included SIL Open Font License. Git history retains earlier source releases.
