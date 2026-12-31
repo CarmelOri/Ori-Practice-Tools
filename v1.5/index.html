@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111920">
+<title>תרגול נגינה ותיאוריה - לתלמידים של אורי</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1.5">
+<script defer src="audio.js?v=1.5"></script>
+<script defer src="theory.js?v=1.5"></script>
+<script defer src="chord-library.js?v=1.5"></script>
+<script defer src="app.js?v=1.5"></script>
+</head>
+<body>
+<a href="#main" class="skip">דילוג לתוכן</a>
+<header class="top">
+ <div class="top-inner">
+  <a class="brand" href="#home" aria-label="חזרה לעמוד הראשי"><img class="brandmark" src="logo.svg" alt="" width="54" height="54"><span><strong>תרגול נגינה ותיאוריה</strong><small>לתלמידים של אורי</small></span></a>
+  <button id="menu" class="iconbtn" aria-label="פתיחת תפריט כלים" aria-expanded="false"><span aria-hidden="true">☰</span><span>כלים</span></button>
+  <nav id="nav" aria-label="כלי תרגול"></nav>
+ </div>
+</header>
+<div id="prefs" class="preferences">
+ <div class="preferences-inner">
+  <label for="instrument-select">צליל</label>
+  <select id="instrument-select" aria-label="צליל השמעה">
+   <option value="classical">גיטרה קלאסית</option><option value="acoustic">גיטרה אקוסטית</option><option value="electric">גיטרה חשמלית</option><option value="piano">פסנתר</option><option value="bass">בס</option>
+  </select>
+  <div class="seg compact" aria-label="צבעי תווים"><button data-palette="color" aria-pressed="true">צבעוני</button><button data-palette="mono" aria-pressed="false">שחור־לבן</button></div>
+ </div>
+</div>
+<main id="main" tabindex="-1"></main>
+<footer>תרגול נגינה ותיאוריה <span>| © Ori Carmel | גרסה 1.5</span></footer>
+</body>
+</html>
