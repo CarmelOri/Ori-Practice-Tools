@@ -12,3 +12,5 @@ Standalone Hebrew practice tools, independent of GuitarAcademy and GuitarAcademy
 - Five original procedural timbres; improved piano physical approximation, not a recording. Color and piano-style monochrome are independent of timbre.
 
 Settings are kept in localStorage. Noto Sans Hebrew is used under the included SIL Open Font License.
+
+Deployment note: Version 1.2 is the current source release. GitHub Pages may temporarily serve an earlier version while deployment is pending.
