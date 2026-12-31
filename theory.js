@@ -12,3 +12,26 @@ const CHORD_TYPES=[
 ];
 const COMMON_ROOTS=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 function recognizeChords(pitches){const pitchesSet=new Set(pitches);if(pitchesSet.size<3)return [];const matches=[];for(const root of pitchesSet){for(const type of CHORD_TYPES){const target=new Set(type[3].map(i=>pc(root+i)));if(target.size===pitchesSet.size&&[...target].every(p=>pitchesSet.has(p))){const rootName=COMMON_ROOTS[root];matches.push({root,rootName,type,name:rootName+type[0],map:contextNames(rootName,type[3],type[4])})}}}return matches.sort((a,b)=>CHORD_TYPES.indexOf(a.type)-CHORD_TYPES.indexOf(b.type)||a.root-b.root)}
+
+// Scale degrees are diatonic, including compound degrees (9, 11, 13).
+function degreeLabel(semitones,degree){const natural=LETTER_PC[(degree-1)%7]+12*Math.floor((degree-1)/7),delta=semitones-natural;return (delta>0?'♯'.repeat(delta):'♭'.repeat(-delta))+degree}
+// One-octave root-to-root routes, strictly ascending in pitch on consecutive
+// or adjacent physical strings. At most four frets of span (prefer <=3).
+function arpeggioRoutes(strings,end,root,intervals){
+ const target=[...new Set(intervals.map(pc))].sort((a,b)=>a-b);if(!target.includes(0)||target.length<3||target.length>4)return [];
+ target.push(12);const routes=[];
+ for(let s=strings.length-1;s>=0;s--)for(let f=0;f<=end;f++){
+  const start=strings[s]+f;if(pc(start)!==root)continue;let best=null,bestCost=Infinity;
+  function walk(i,path,min,max,cost){
+   if(i===target.length){const span=max-min,score=cost+span*4+(span===4?9:0);if(score<bestCost){bestCost=score;best=path.slice()}return}
+   const prev=path.at(-1),m=start+target[i];
+   for(let k=prev.s;k>=Math.max(0,prev.s-1);k--){const n=m-strings[k];if(n<0||n>end)continue;
+    const lo=n>0?Math.min(min,n):min,hi=n>0?Math.max(max,n):max;if(hi-lo>4)continue;
+    walk(i+1,[...path,{s:k,f:n,m}],lo,hi,cost+Math.abs(n-prev.f)*.65+(k===prev.s?1.2:0));
+   }
+  }
+  walk(1,[{s,f,m:start}],f||Infinity,f||0,0);
+  if(best)routes.push({steps:best,score:bestCost,position:Math.min(...best.map(x=>x.f)),top:Math.max(...best.map(x=>x.f))});
+ }
+ return routes.sort((a,b)=>a.position-b.position||a.score-b.score||b.steps[0].s-a.steps[0].s);
+}

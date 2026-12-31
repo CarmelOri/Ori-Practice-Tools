@@ -1,15 +1,13 @@
-# תרגול נגינה ותיאוריה - לתלמידים של אורי
+# תרגול נגינה ותיאוריה – לתלמידים של אורי
 
-Standalone Hebrew practice tools, independent of GuitarAcademy and GuitarAcademy-Lab. Serve over HTTPS for tuner access. No accounts, external requests, tracking or audio recording. Microphone processing stays on the device.
+Independent static Hebrew practice site, served via HTTPS on GitHub Pages. No accounts, tracking, external audio samples, recordings or runtime third-party requests; microphone pitch detection is local. Previous releases are preserved in Git history.
 
-## Version 1.3
-- Guitar and 4-string bass fretboard with integrated open-string column, sticky fret 0, 0–24 frets, contextual note spelling for scales, triads, sevenths, extensions, and string-name quiz prompts.
-- 101 curated no-barre guitar voicings (open and selected closed shapes); validated pitch classes and separate fingers. Shapes have not all been physically trialled. Omitted perfect fifths are marked. Capo 0–12 shows shape, sounding chord, and capo as relative fret zero; optional physical numbering.
-- Metronome 1–16 beats, three accent levels indicated by animated fill height, subdivisions, tap tempo.
-- Interval recognition with ordered ascending/descending/simultaneous playback of the same two pitches, editable answer, autoplay next question, configurable timbre and fixed reference pitch class.
-- Chromatic tuner by default, optional string mode and confirmation tone after stable tuning, directional guidance. Real-device microphone validation remains necessary.
-- Chromatic circle and keyboard: free chord exploration, contextual spelling, chord/interval recognition, and chord construction practice with selected chord qualities, feedback, and score.
-- Five original procedural timbres: plucked-string / hammer-struck modal synthesis with body resonances, decay and string coupling approximation. No external recordings or samples.
-- Local settings, responsive layout, note gradients, subtle motion respecting reduced-motion preferences.
-
-Noto Sans Hebrew is used under the included SIL Open Font License. Git history retains earlier source releases.
+## Version 1.4
+- Fretboard: compact two-group settings, narrower sticky open string column, independent preferences below the map, five subdued neck colours, chord/scale pitch summary, prominent root rings, optional degrees and note/degree labels. Optional one-octave arpeggio routes use actual MIDI pitches and physical string/fret positions, ascending root-to-root, in a bounded hand position; each route can be auditioned.
+- Library: 101 voicings, 123 total distinct fingerings, curated alternate fingerings in the same card, teaching-oriented approximate popularity order, practical fingering difficulty estimates, collapsible colour legend and capo shape-first hierarchy. Fingerings and routes are computationally checked; physical comfort still requires a teacher's judgment.
+- Metronome: four independent accent levels, synchronized visual pulses and direct BPM input; 1.3 strong accents migrate to the new strong level.
+- Ear training: ordered interval playback, retained practice settings.
+- Circle: family presets (triads, sevenths / sixths, extensions) and custom selections, clear correct/incorrect feedback, correct-chord audition and one retry without rewriting first-attempt scoring. Fixed circle placement.
+- Five original procedural instrument models: register-dependent string modes, pickup/body response, attack and decay, bounded early-RMS normalization. Demonstrations interrupt old audio using a short fade and cancel scheduled notes. Individual fret/key clicks may overlap; no external audio or copyrighted compositions.
+- Per-tool local preferences; the microphone is never started automatically. Responsive layout, reduced-motion fallback, no new server.
+- Noto Sans Hebrew under included SIL Open Font License.
