@@ -28,9 +28,9 @@ function createSample(midi,kind){
   const hz=f*h*Math.sqrt((1+stiffness*h*h)/(1+stiffness));
   const shape=Math.sin(Math.PI*h*pos)/Math.sin(Math.PI*pos);
   const hammerCut=8.5+Math.max(0,midi-48)*.12;
-  const pickup=electric?Math.sin(Math.PI*h*.23)/Math.sin(Math.PI*.23):1;
-  const amp=piano?shape*Math.exp(-(((h-1)/hammerCut)**2))/Math.pow(h,.43):shape*pickup*Math.exp(-(h-1)/(steel?16:bass?8.5:electric?13:10))/Math.pow(h,bass?1.04:.87);
-  const decay=(piano?.43:bass?.58:electric?.43:steel?.77:.81)*pitchScale/p.sustain+(h-1)*(piano?.16:electric?.16:bass?.26:steel?.31:.46)*Math.sqrt(pitchScale);
+  const pickup=electric?(Math.sin(Math.PI*h*.22)*.85+Math.sin(Math.PI*h*.17)*.15)/(.85*Math.sin(Math.PI*.22)+.15*Math.sin(Math.PI*.17)):1;
+  const amp=piano?shape*Math.exp(-(((h-1)/hammerCut)**2))/Math.pow(h,.63):shape*pickup*Math.exp(-(h-1)/(steel?16:bass?8.5:electric?13:10))/Math.pow(h,bass?1.04:.87);
+  const decay=(piano?.34:bass?.42:electric?.38:steel?.65:.68)*pitchScale/p.sustain+(h-1)*(piano?.23:electric?.18:bass?.28:steel?.33:.49)*Math.sqrt(pitchScale);
   const count=piano?(midi<43?1:midi<54?2:3):2;
   for(let k=0;k<count;k++){
    // Keep the centre pitch accurate; minute splitting simulates polarization / unisons.
@@ -46,18 +46,18 @@ function createSample(midi,kind){
   }
  }
  // Resonant bridge / soundboard transfer and a short coloured excitation sound.
- const body=piano?[[100,1,.14],[225,1.15,.17],[480,1.6,.22],[1160,1.35,.23],[2450,1.6,.18]]:bass?[[90,1.2,.2],[210,1,.12],[890,1.35,.14]]:electric?[[280,.9,.08],[1700,1.35,.26],[3000,.9,.13]]:steel?[[103,3.2,.32],[198,2.7,.38],[315,1.8,.26],[720,2.1,.14],[2600,1.4,.29]]:[[96,2.7,.28],[185,2.4,.39],[305,2,.27],[640,1.5,.14],[1300,1.05,.18]];
+ const body=piano?[[100,1,.14],[225,1.15,.17],[480,1.6,.22],[1160,1.35,.23],[2450,1.6,.18]]:bass?[[63,1.1,.3],[120,1.4,.24],[210,1,.12],[890,1.35,.19]]:electric?[[280,.9,.08],[1700,1.35,.26],[3000,.9,.13]]:steel?[[103,3.2,.32],[198,2.7,.38],[315,1.8,.26],[720,2.1,.14],[2600,1.4,.29]]:[[96,2.7,.28],[185,2.4,.39],[305,2,.27],[640,1.5,.14],[1300,1.05,.18]];
  const resonators=body.map(([hz,q,mix])=>{const w=2*Math.PI*hz/sr,alpha=Math.sin(w)/(2*q),a0=1+alpha;return {b0:alpha/a0,b2:-alpha/a0,a1:-2*Math.cos(w)/a0,a2:(1-alpha)/a0,z1:0,z2:0,mix}});
  let prev=0,seed=(midi*131+7)>>>0,lowNoise=0,low=0,dc=0,peak=0,energy=0,frames=0;
- const contact=piano?.0022:steel?.0012:electric?.0018:bass?.0021:.0029;
+ const contact=piano?.0015:steel?.0013:electric?.002:bass?.0024:.0031;
  for(let i=0;i<len;i++){
   const t=i/sr;seed=(1664525*seed+1013904223)>>>0;const noise=(seed/4294967296)*2-1;lowNoise+=(piano?.09:.23)*(noise-lowNoise);
   const transient=((noise-prev)*(steel?.043:electric?.009:piano?.014:bass?.024:.018)+lowNoise*(piano?.06:steel?.033:.026))*Math.exp(-t*(piano?80:steel?110:90));prev=noise;
   // A force pulse excites the attack but never changes the sustained tuning.
   const attack=(1-Math.exp(-t/contact)),tail=Math.min(1,(len-i)/(sr*.16));let v=(data[i]*attack+transient*(1-Math.exp(-t/.0006))),w=v*(piano?.82:.86);
   for(const r of resonators){const z=r.b0*v+r.z1;r.z1=-r.a1*z+r.z2;r.z2=r.b2*v-r.a2*z;w+=z*r.mix}
-  if(bass){low+=.19*(w-low);w=.63*low+.37*w}
-  if(electric)w=Math.tanh(w*.94);
+  if(bass){low+=.12*(w-low);w=.70*low+.30*w}
+  if(electric)w=Math.tanh(w*1.22)*.91;
   dc+=.001*(w-dc);w=(w-dc)*tail;data[i]=w;peak=Math.max(peak,Math.abs(w));if(t>.045&&t<.40){energy+=w*w;frames++}
  }
  // Normalize the early sustained RMS, with bounded peaks/headroom. This evens
@@ -71,8 +71,12 @@ function registerVoice(src,g,start,end,volume){
 }
 function feedbackTone(freq=1050){const a=getAudio();if(!a)return;const s=a.createOscillator(),g=a.createGain(),t=a.currentTime+.008,end=t+.15;s.type='sine';s.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13,t+.018);g.gain.exponentialRampToValueAtTime(.0001,end);s.connect(g);g.connect(clickBus);s.start(t);s.stop(end+.01);registerVoice(s,g,t,end,.13)}
 function playTunerCue(){feedbackTone()}
+function playQuizCue(ok){
+ const a=getAudio();if(!a)return;const t=a.currentTime+.01,tones=ok?[[523.25,0],[659.25,.075],[783.99,.15]]:[[440,0],[329.63,.13]];
+ for(const [freq,delay] of tones){const s=a.createOscillator(),g=a.createGain(),start=t+delay,end=start+(ok?.29:.20);s.type=ok?'sine':'triangle';s.frequency.value=freq;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(ok?.11:.065,start+.022);g.gain.exponentialRampToValueAtTime(.0001,end);s.connect(g);g.connect(clickBus);s.start(start);s.stop(end+.015);registerVoice(s,g,start,end,ok?.11:.065)}
+}
 function playPitch(midi,when=0,duration=2.2,volume=.50,kind){
- const a=getAudio();if(!a)return null;const selected=kind||settings.instrument||'classical',sample=createSample(midi,selected),start=Math.max(a.currentTime+.012,when||a.currentTime+.030);
+ const a=getAudio();if(!a)return null;const selected=kind||settings.instrument||'classical',sample=createSample(midi,selected),start=Math.max(a.currentTime+.012,when||a.currentTime+.030);volume*=.97+Math.random()*.06;
  const src=a.createBufferSource(),g=a.createGain();src.buffer=sample;g.gain.setValueAtTime(volume,start);const end=start+Math.min(src.buffer.duration,duration);
  g.gain.setValueAtTime(volume,Math.max(start,end-.13));g.gain.linearRampToValueAtTime(0,end);src.connect(g);g.connect(voiceBus);src.start(start);src.stop(end+.015);registerVoice(src,g,start,end,volume);
  // Bound natural polyphony so fast repeated clicking cannot run away.
@@ -86,8 +90,17 @@ function releaseVoice(v,now){
  param.linearRampToValueAtTime(0,now+fade);v.src.stop(now+fade+.004)}catch{}
 }
 function stopPitches(){if(!ctx)return;for(const v of [...activeVoices])releaseVoice(v,ctx.currentTime)}
-function playClick(when,level,sub){
- if(!level)return null;const a=getAudio();if(!a)return null;const s=a.createOscillator(),g=a.createGain();s.type='sine';s.frequency.setValueAtTime(sub?720:[0,880,1080,1430][level],when);const volume=[0,.11,.19,.30][level]*(sub?.50:1);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(volume,when+.002);g.gain.exponentialRampToValueAtTime(.0001,when+.055);s.connect(g);g.connect(clickBus);s.start(when);s.stop(when+.06);s.onended=()=>{s.disconnect();g.disconnect()};return s
+const clickSamples=new Map();
+function clickSample(kind,level,sub){const key=kind+':'+level+':'+!!sub;if(clickSamples.has(key))return clickSamples.get(key);const a=getAudio(),sr=24000,len=2400,b=a.createBuffer(1,len,sr),x=b.getChannelData(0);let seed=9138+level,prev=0,peak=0;for(let i=0;i<len;i++){const t=i/sr;seed=(1664525*seed+1013904223)>>>0;let n=seed/4294967296*2-1,noise=n-prev;prev=n;const sine=f=>Math.sin(2*Math.PI*f*t),p=(sub?.86:1)*(1+.12*(level-1));let v;
+ if(kind==='mechanical')v=(sine(440*p)*.16+sine(1350*p)*.44+noise*.35)*Math.exp(-t*95);
+ else if(kind==='wood')v=(sine(890*p)*.7+sine(1610*p)*.32+sine(2490*p)*.10)*Math.exp(-t*68)+noise*.07*Math.exp(-t*220);
+ else if(kind==='rim')v=(noise*.70+sine(1780*p)*.35+sine(3100*p)*.15)*Math.exp(-t*120);
+ else if(kind==='bell')v=(sine(1100*p)*.64+sine(1635*p)*.30+sine(2390*p)*.19)*Math.exp(-t*41);
+ else v=sine((sub?720:880+170*level))*Math.exp(-t*93);
+ v*=Math.min(1,t/.0014);x[i]=v;peak=Math.max(peak,Math.abs(v))}
+ for(let i=0;i<len;i++)x[i]/=Math.max(.01,peak);clickSamples.set(key,b);return b}
+function playClick(when,level,sub,kind='digital',length=.065){
+ if(!level)return null;const a=getAudio();if(!a)return null;const s=a.createBufferSource(),g=a.createGain();s.buffer=clickSample(kind,level,sub);const vol=[0,.13,.22,.32][level]*(sub?.5:1),end=when+Math.min(.095,Math.max(.012,length));g.gain.setValueAtTime(vol,when);g.gain.setValueAtTime(vol,Math.max(when,end-.009));g.gain.linearRampToValueAtTime(0,end);s.connect(g);g.connect(clickBus);s.start(when);s.stop(end+.002);s.onended=()=>{s.disconnect();g.disconnect()};return s
 }
 function prepareNotes(notes){const a=getAudio();if(!a||!notes.length)return null;stopPitches();notes.forEach(m=>createSample(m,settings.instrument));return a}
 function strum(notes){const a=prepareNotes(notes);if(!a)return;const t=a.currentTime+.045;notes.forEach((m,i)=>playPitch(m,t+i*.036,2.65,.48/Math.sqrt(Math.max(1,notes.length/2))))}
@@ -99,12 +112,12 @@ function estimatePitch(raw,sampleRate,minRms=.000035){
  for(let i=0;i<n;i++){let v=0;for(let j=0;j<step;j++)v+=raw[i*step+j];buf[i]=v/step;mean+=buf[i]}
  mean/=n;for(let i=0;i<n;i++){buf[i]-=mean;rms+=buf[i]*buf[i]}
  if(Math.sqrt(rms/n)<minRms)return null;
- const minLag=Math.max(2,Math.floor(sr/1400)),maxLag=Math.min(Math.floor(n/2)-2,Math.ceil(sr/32)),half=Math.floor(n/2),diff=new Float32Array(maxLag+1);let sum=0;
+ const minLag=Math.max(2,Math.floor(sr/1400)),maxLag=Math.min(Math.floor(n/2)-2,Math.ceil(sr/27)),half=Math.floor(n/2),diff=new Float32Array(maxLag+1);let sum=0;
  for(let lag=1;lag<=maxLag;lag++){let d=0;for(let i=0;i<half;i++){const v=buf[i]-buf[i+lag];d+=v*v}sum+=d;diff[lag]=sum>0?d*lag/sum:1}
  let lag=-1;for(let i=minLag;i<maxLag;i++)if(diff[i]<.23){while(i+1<maxLag&&diff[i+1]<diff[i])i++;lag=i;break}
  if(lag<0){let best=minLag;for(let i=minLag+1;i<maxLag;i++)if(diff[i]<diff[best])best=i;if(diff[best]>.34)return null;lag=best}
  // Strong overtones can make an octave candidate appear first. Only prefer a
  // longer fundamental period when its periodicity is substantially stronger.
  const initial=lag;for(let mult=2;mult<=3;mult++){const center=initial*mult;if(center>=maxLag-2)break;let best=center;for(let i=Math.max(minLag,Math.round(center*.97));i<=Math.min(maxLag-1,Math.round(center*1.03));i++)if(diff[i]<diff[best])best=i;if(diff[lag]>.035&&diff[best]<diff[lag]*.43&&diff[lag]-diff[best]>.025)lag=best}
- const a=diff[lag-1],b=diff[lag],c=diff[lag+1],den=a-2*b+c,better=lag+(Math.abs(den)>1e-8?Math.max(-.5,Math.min(.5,.5*(a-c)/den)):0),hz=sr/better;return Number.isFinite(hz)&&hz>=32&&hz<=1400?hz:null
+ const a=diff[lag-1],b=diff[lag],c=diff[lag+1],den=a-2*b+c,better=lag+(Math.abs(den)>1e-8?Math.max(-.5,Math.min(.5,.5*(a-c)/den)):0),hz=sr/better;return Number.isFinite(hz)&&hz>=27&&hz<=1400?hz:null
 }
