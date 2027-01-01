@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111920">
+<title>תרגולטור – תרגול נגינה ותיאוריה לתלמידים של אורי</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="style.css?v=1.7">
+<script defer src="audio.js?v=1.7"></script>
+<script defer src="theory.js?v=1.7"></script>
+<script defer src="chord-library.js?v=1.7"></script>
+<script defer src="app.js?v=1.7"></script>
+</head>
+<body>
+<a href="#main" class="skip">דילוג לתוכן</a>
+<header class="top">
+ <div class="top-inner">
+  <a class="brand" href="#home" aria-label="חזרה לעמוד הראשי"><img class="brandmark" src="logo.png" alt="" width="54" height="54"><span><strong>תרגולטור</strong><small>תרגול נגינה ותיאוריה לתלמידים של אורי</small></span></a>
+  <button id="menu" class="iconbtn" aria-label="פתיחת תפריט כלים" aria-expanded="false"><span aria-hidden="true">☰</span><span>כלים</span></button>
+  <nav id="nav" aria-label="כלי תרגול"></nav><button class="theme-toggle iconbtn" id="theme-toggle" title="מעבר בין מצב בהיר לכהה" aria-label="מעבר בין מצב בהיר לכהה">☀</button><button id="fullscreen-toggle" class="iconbtn" aria-label="מסך מלא" title="מסך מלא"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+ </div>
+</header>
+<div id="prefs" class="preferences">
+ <div class="preferences-inner">
+  <label for="instrument-select">צליל</label>
+  <select id="instrument-select" aria-label="צליל השמעה">
+   <option value="classical">גיטרה קלאסית</option><option value="acoustic">גיטרה אקוסטית</option><option value="electric">גיטרה חשמלית</option><option value="piano">פסנתר</option><option value="bass">בס</option>
+  </select>
+  <div class="seg compact" aria-label="צבעי תווים"><button data-palette="color" aria-pressed="true">צבעוני</button><button data-palette="mono" aria-pressed="false">שחור־לבן</button></div>
+ </div>
+</div>
+<main id="main" tabindex="-1"></main>
+<footer><span>תרגולטור</span><span class="footer-divider" aria-hidden="true">·</span><bdi dir="ltr">© Ori Carmel</bdi><span class="footer-divider" aria-hidden="true">·</span><span>גרסה <bdi dir="ltr">1.7</bdi></span></footer>
+<div id="metro-host" hidden></div>
+<aside id="mini-metro" class="mini-metro" hidden aria-label="מטרונום צף">
+ <div class="mini-header"><span id="mini-grip" class="mini-grip" title="גרירה">⠿</span><strong>מטרונום</strong><button id="mini-toggle-page" aria-label="פתיחת המטרונום המלא" title="הגדרות מלאות">↗</button><button id="mini-collapse" aria-label="כיווץ או הרחבה" aria-expanded="true">⌄</button><button id="mini-close" aria-label="סגירה ועצירת המטרונום">×</button></div>
+ <div class="mini-controls" dir="ltr"><button id="mini-minus" aria-label="הורדת טמפו">−</button><span class="mini-tempo"><b id="mini-bpm">80</b> <small>BPM</small></span><button id="mini-plus" aria-label="העלאת טמפו">+</button><button id="mini-play" aria-label="הפעלת מטרונום">▷</button></div>
+ <div id="mini-beats" class="mini-beats" dir="ltr" aria-hidden="true"></div>
+</aside>
+</body>
+</html>
