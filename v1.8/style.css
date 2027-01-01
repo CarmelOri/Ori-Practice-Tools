@@ -421,3 +421,32 @@ html[data-theme=light] .barre-rod{fill:#98a3aa;stroke:#687982}
  #fretcontrols>.fret-shape-controls>.chord-preset{flex:1}
  #fretcontrols>.fret-shape-controls>.chord-custom{flex:1 1 100%}
 }
+/* 1.8 QA polish: prevent inherited controls from becoming full-width rows. */
+@media(min-width:981px){
+ .fret-settings{grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:7px 12px}
+ .fret-settings-group:first-child>.controls{display:grid!important;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:8px}
+ #fretcontrols>.fret-primary{display:grid!important;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:8px}
+ #fretcontrols>.fret-primary:not(:has(#root)){grid-template-columns:1fr}
+ .fret-settings .control{width:auto!important;min-width:0!important;max-width:none!important}
+ .fret-settings .control>select,.fret-settings .control .seg{min-width:0;width:100%}
+ .fret-settings .seg button{min-width:0;padding-inline:6px}
+ #fretcontrols>.fret-shape-controls{display:grid!important;grid-template-columns:minmax(125px,.55fr) minmax(220px,1.2fr) minmax(160px,.65fr);gap:8px;align-items:end;margin-top:0!important}
+ #fretcontrols>.fret-shape-controls:has(#scale){grid-template-columns:minmax(125px,.45fr) minmax(0,1.55fr)}
+ #fretcontrols>.fret-shape-controls>.chord-custom{grid-column:3;margin:0;padding:9px 5px;border-top:0}
+ #fretcontrols>.fret-shape-controls>.chord-custom[open]{grid-column:1/-1;border-top:1px solid var(--line)}
+ #fretcontrols>.fret-shape-controls>.chord-preset>.control{min-width:0!important}
+ .fret-circle-head{cursor:grab;touch-action:none}.fret-circle-head:active{cursor:grabbing}
+}
+@media(max-width:980px){
+ .fret-settings-group:first-child>.controls,.fret-settings .fret-primary{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .fret-settings .control{width:auto!important;min-width:0!important;max-width:none!important}
+ .fret-settings .control>select,.fret-settings .control .seg{width:100%;min-width:0}
+ #fretcontrols>.fret-primary:not(:has(#root)){grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ .fret-settings-group:first-child>.controls{grid-template-columns:1fr}
+ .fret-settings .controls .seg button{white-space:normal;line-height:1.15}
+ .fret-circle-float{max-width:calc(100vw - 16px)}
+}
+.visual-layout{align-items:start}
+.visual-layout .chordbuilder .keycontrols{margin-top:12px}
