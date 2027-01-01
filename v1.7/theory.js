@@ -60,7 +60,7 @@ function arpeggioEdges(strings,end,root,intervals,minF=0,maxF=end,startKey=null)
  function next(pos,idx){const jump=(ints[(idx+1)%ints.length]-ints[idx]+12)%12,out=[];
  for(let s=pos.s;s>=Math.max(0,pos.s-1);s--){const f=pos.m+jump-strings[s];if(f>=minF&&f<=Math.min(end,maxF)&&Math.abs(f-pos.f)<=4)out.push({s,f,m:strings[s]+f})}return out}
  function add(a,b){const key=a.s+':'+a.f+'-'+b.s+':'+b.f;if(!seen.has(key)){seen.add(key);edges.push([a,b])}}
- if(startKey){const [s,f]=startKey.split(':').map(Number);if(s<0||s>=strings.length||f<minF||f>maxF||pc(strings[s]+f)!==root)return [];function walk(a,i){if(i===ints.length)return;for(const b of next(a,i)){add(a,b);walk(b,i+1)}}walk({s,f,m:strings[s]+f},0);return edges}
+ if(startKey){const [s,f]=startKey.split(':').map(Number);if(s<0||s>=strings.length||f<minF||f>maxF||pc(strings[s]+f)!==root)return [];const visited=new Set();function walk(a,i){const key=a.s+':'+a.f;if(visited.has(key))return;visited.add(key);for(const b of next(a,i%ints.length)){add(a,b);walk(b,i+1)}}walk({s,f,m:strings[s]+f},0);return edges}
  for(let s=0;s<strings.length;s++)for(let f=minF;f<=Math.min(end,maxF);f++){const a={s,f,m:strings[s]+f},i=ints.indexOf(pc(a.m-root));if(i>=0)for(const b of next(a,i))add(a,b)}
  return edges
 }
