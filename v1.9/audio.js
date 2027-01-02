@@ -99,6 +99,13 @@ function playPitch(midi,when=0,duration=2.2,volume=.50,kind){
  while(activeVoices.size>18){const v=activeVoices.values().next().value;releaseVoice(v,a.currentTime)}
  return src
 }
+let warmToken=0;
+function warmNotes(notes,kind){
+ if(!ctx||ctx.state!=='running'||captureAudio)return;const token=++warmToken,a=ctx,list=[...new Set(notes)].filter(n=>n>=23&&n<=88&&!cached.has(kind+':'+n));
+ const idle=fn=>typeof requestIdleCallback==='function'?requestIdleCallback(fn,{timeout:900}):setTimeout(fn,120);
+ function advance(){if(token!==warmToken||ctx!==a||ctx.state!=='running'||captureAudio||!list.length)return;const n=list.shift();if(!cached.has(kind+':'+n))createSample(n,kind);if(list.length)idle(advance)}
+ if(list.length)idle(advance)
+}
 function releaseVoice(v,now){
  activeVoices.delete(v);try{if(v.start>now){v.src.stop(now);return}
  const param=v.g.gain,fade=.022,current=v.volume*Math.max(0,Math.min(1,(v.end-now)/.13));

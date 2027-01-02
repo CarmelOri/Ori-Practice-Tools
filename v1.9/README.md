@@ -42,6 +42,6 @@ Local regression test: run `node test-v1.8.cjs` in this directory. Checks cover 
 - Four themes; smaller original logo assets; iOS fullscreen safe-area padding.
 - Fretboard quiz marker, continuous arpeggio connections, draggable floating circle, responsive controls.
 - Native SVG chord markers, touch swipe strumming, all-octave pitch-class playback, Hebrew and symbol search.
-- 177 curated and computationally validated shapes (55 additional), 216 movable shapes.
+- 177 curated and computationally validated shapes (55 additional), 300 movable shapes.
 - Advanced metronome layout and beat-boundary subdivision updates, ear-training slow playback and persistent optional piano, polyphonic tuner tracking, octave-independent per-string tuning, mixed note-circle practice.
-- Run `node test-v1.9.cjs` for 13,017 music/data assertions. Open `qa-responsive.html` for simulated viewports and interaction checks. Physical device audio, iPadOS WebKit, touch and microphone performance still require device testing.
+- Run `node test-v1.9.cjs` for 13,269 music/data assertions. Open `qa-responsive.html` for simulated viewports and interaction checks. Physical device audio, iPadOS WebKit, touch and microphone performance still require device testing.

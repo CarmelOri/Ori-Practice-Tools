@@ -517,3 +517,10 @@ html[data-theme=night] .top,html[data-theme=studio] .top{background:var(--bg)}
 .circle-modes .seg{flex-wrap:wrap}
 .circle-modes .seg button{min-height:42px}
 #circle-mixed{margin:10px 0}
+/* QA pass: keep navigation near the brand and keep the floating tool out of the way on entry. */
+@media(min-width:1101px){.top-inner nav{margin-inline-start:12px;margin-inline-end:auto}}
+.fret-quick19{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0;flex-wrap:wrap}
+.fret-quick19 .fret-jumps{flex:1;margin:0;min-width:0}
+.fret-quick19 #fret-circle-toggle{font-size:12px;min-height:32px;padding:5px 8px;white-space:nowrap}
+.fret-quick19 #fret-circle-toggle[hidden]{display:none}
+@media(max-width:480px){.fret-panel .fret-settings{gap:4px}.fret-panel .label,.fret-panel .control label{font-size:12px}.fret-panel .fret-jumps>span{display:none}.fret-quick19 .fret-jumps{flex:0 1 auto}.fret-quick19 #fret-circle-toggle{margin-inline-start:auto}.heading:has(+.fret-panel) p{display:none}.heading:has(+.fret-panel){margin-bottom:9px}.heading:has(+.fret-panel) .back{margin-bottom:3px}.fret-panel .fret-settings .control .seg button,.fret-panel .fret-settings select{height:39px!important;min-height:39px!important}.fret-panel .fret-settings .control>.label,.fret-panel .fret-settings .control>label{margin-bottom:2px;min-height:17px;line-height:17px}}
